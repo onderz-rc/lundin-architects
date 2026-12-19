@@ -1,0 +1,78 @@
+# Pages CMS configuration — powers the simple editor at app.pagescms.org.
+# Every save becomes a commit to this repo, and the site rebuilds automatically.
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, status]
+      primary: title
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Project name, type: string, required: true }
+      - name: category
+        label: Type
+        type: select
+        options:
+          values: [Residential, Commercial, Collaboration]
+      - name: status
+        label: Status
+        type: select
+        default: Completed
+        options:
+          values: [Completed, In progress]
+      - { name: location, label: Location, type: string }
+      - { name: year, label: Year, type: string }
+      - { name: featured, label: Feature on home page, type: boolean, default: false }
+      - { name: order, label: Position in list (lower shows first), type: number, default: 100 }
+      - { name: cover, label: Main photo, type: image }
+      - { name: gallery, label: More photos, type: image, list: true }
+      - name: credits
+        label: Credits
+        type: object
+        list: true
+        fields:
+          - { name: role, label: Role, type: string }
+          - { name: name, label: Name, type: string }
+      - { name: body, label: Description, type: rich-text }
+
+  - name: site
+    label: Firm info (About & Contact)
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Firm name, type: string }
+      - { name: legalName, label: Legal name, type: string }
+      - { name: tagline, label: Home page headline, type: string }
+      - { name: phone, label: Phone, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: address, label: Address, type: string }
+      - { name: principal, label: Principal, type: string }
+      - { name: aboutIntro, label: About intro, type: text }
+      - name: approach
+        label: Approach
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+      - { name: principles, label: Principles, type: string, list: true }
+      - { name: credentials, label: Credentials, type: string, list: true }
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - { name: years, type: string }
+          - { name: role, type: string }
+      - { name: honors, label: Honors, type: string, list: true }

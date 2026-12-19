@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const filters = ['All', 'Residential', 'Commercial', 'Collaboration', 'In progress'];
+---
+<Base title="Projects">
+  <h1>Projects</h1>
+  <div class="filters">
+    {filters.map((f, i) => <button class={i === 0 ? 'on' : ''} data-filter={f}>{f}</button>)}
+  </div>
+  <div class="grid" id="project-grid">
+    {all.map((p) => <ProjectCard project={p} />)}
+  </div>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+    const cards = document.querySelectorAll<HTMLElement>('#project-grid .card');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.classList.toggle('on', b === btn));
+        cards.forEach((c) => {
+          const show =
+            f === 'All' ||
+            (f === 'In progress' ? c.dataset.status === 'In progress' : c.dataset.category === f);
+          c.style.display = show ? '' : 'none';
+        });
+      })
+    );
+  </script>
+</Base>

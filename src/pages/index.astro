@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import site from '../data/site.json';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.find((p) => p.data.featured) ?? all[0];
+// Residential work leads on the home page.
+const selected = all
+  .filter((p) => p.id !== featured.id && p.data.category === 'Residential')
+  .slice(0, 6);
+const heroImg = featured.data.cover ?? featured.data.gallery[0];
+---
+<Base>
+  <section style="padding: 3rem 0 4rem;">
+    <h1 style="max-width: 18ch;">{site.tagline}</h1>
+    <p class="muted">{site.principal} · Minneapolis, MN</p>
+  </section>
+
+  <a href={`/projects/${featured.id}`}>
+    {heroImg ? <img class="cover" style="aspect-ratio:16/9" src={heroImg} alt={featured.data.title} /> : <div class="ph wide">Photo coming soon</div>}
+    <p style="margin-top:1rem;">{featured.data.title} <span class="muted">· {featured.data.category}</span></p>
+  </a>
+
+  <section class="section">
+    <div class="eyebrow">Selected residential work</div>
+    <div class="grid">
+      {selected.map((p) => <ProjectCard project={p} />)}
+    </div>
+    <p style="margin-top:2.5rem;"><a href="/projects">All projects →</a></p>
+  </section>
+</Base>

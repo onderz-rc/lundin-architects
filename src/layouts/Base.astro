@@ -1,0 +1,51 @@
+---
+import site from '../data/site.json';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.tagline } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/projects', label: 'Projects' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="wordmark">{site.name}</a>
+      <nav>
+        {nav.map((item) => (
+          <a href={item.href} class={path.startsWith(item.href) ? 'active' : ''}>{item.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div>
+        <strong>{site.legalName}</strong><br />
+        {site.address}
+      </div>
+      <div>
+        <a href={`tel:${site.phone.replace(/[^0-9]/g, '')}`}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="muted">© {new Date().getFullYear()} {site.legalName}</div>
+    </footer>
+  </body>
+</html>

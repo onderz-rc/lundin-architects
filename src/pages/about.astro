@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="About">
+  <h1>About</h1>
+  <div class="two-col" style="margin-top:2rem;">
+    <div><div class="ph" style="aspect-ratio:4/5;">Portrait coming soon</div></div>
+    <div>
+      <p style="font-size:1.25rem;">{site.aboutIntro}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="eyebrow">Approach</div>
+    <div class="grid">
+      {site.approach.map((a) => <div><h3>{a.title}</h3><p class="muted">{a.text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">Principles</div>
+    <ul class="list" style="font-size:1.25rem;">
+      {site.principles.map((p) => <li>{p}</li>)}
+    </ul>
+  </section>
+
+  <section class="section two-col">
+    <div>
+      <div class="eyebrow">Credentials</div>
+      <ul class="list">{site.credentials.map((c) => <li>{c}</li>)}</ul>
+      <div class="eyebrow" style="margin-top:2rem;">Honors</div>
+      <ul class="list">{site.honors.map((h) => <li>{h}</li>)}</ul>
+    </div>
+    <div>
+      <div class="eyebrow">Experience</div>
+      <ul class="list">
+        {site.experience.map((e) => <li><span class="muted">{e.years}</span><br />{e.role}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

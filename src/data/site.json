@@ -1,0 +1,47 @@
+{
+  "name": "Lundin Architects",
+  "legalName": "Lundin Architects LLC",
+  "tagline": "Architecture shaped around how you live and work.",
+  "phone": "(612) 616-7015",
+  "email": "info@lundinarchitects.com",
+  "address": "1940 E River Terrace, Minneapolis, MN 55414",
+  "principal": "Rick Lundin, AIA",
+  "aboutIntro": "PLACEHOLDER: Rick Lundin is an award-winning architect with more than 30 years of experience, 24 of them leading his own practice. His clients' homes and workplaces have been featured in Home Magazine, Midwest Home, Trends and Architecture Minnesota. (Replace with the original About copy.)",
+  "approach": [
+    {
+      "title": "Every project is a story",
+      "text": "PLACEHOLDER: Each project starts with how the client lives and works, and what they value, from a single room to a whole building."
+    },
+    {
+      "title": "Listening first",
+      "text": "PLACEHOLDER: We ask about dreams, needs and limits, and what is and isn't working today."
+    },
+    {
+      "title": "Vision balanced with cost",
+      "text": "PLACEHOLDER: We work alongside builders and a network of creative professionals to weigh ambition against budget."
+    }
+  ],
+  "principles": [
+    "We know when to solo and when to support.",
+    "We believe in round tables.",
+    "Money is real.",
+    "It's your project."
+  ],
+  "credentials": [
+    "Registered architect, Minnesota and Wisconsin",
+    "AIA member since 1996",
+    "B. Arch., University of Minnesota"
+  ],
+  "experience": [
+    { "years": "2009–present", "role": "Founding Principal, Lundin Architects" },
+    { "years": "2008–2009", "role": "Meyer, Scherer & Rockcastle" },
+    { "years": "1995–2008", "role": "3 Studios, Inc. (formerly CONstruct Architects)" },
+    { "years": "1990–1995", "role": "Intern, Meyer, Scherer & Rockcastle" },
+    { "years": "1988–1990", "role": "RSP Architects" }
+  ],
+  "honors": [
+    "Minneapolis St. Paul Business Journal 40 Under 40, 2005",
+    "AIA Minnesota / MSAIA awards, 1999–2004",
+    "Metal Architecture design award, 2000"
+  ]
+}

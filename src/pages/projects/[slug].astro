@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const hero = d.cover ?? d.gallery[0];
+const rest = d.cover ? d.gallery : d.gallery.slice(1);
+const facts = [
+  ['Type', d.category],
+  ['Status', d.status],
+  ['Location', d.location],
+  ['Year', d.year],
+].filter(([, v]) => v);
+---
+<Base title={d.title}>
+  <p class="eyebrow"><a href="/projects">← Projects</a></p>
+  <h1>{d.title}</h1>
+
+  {hero ? <img class="cover" style="aspect-ratio:16/9; margin-top:2rem;" src={hero} alt={d.title} /> : <div class="ph wide" style="margin-top:2rem;">Photo coming soon</div>}
+
+  <div class="two-col section" style="margin-top:3rem;">
+    <div>
+      <ul class="list">
+        {facts.map(([k, v]) => <li><span class="muted">{k}</span><br />{v}</li>)}
+      </ul>
+      {d.credits.length > 0 && (
+        <>
+          <div class="eyebrow" style="margin-top:2rem;">Credits</div>
+          <ul class="list" style="font-size:0.9rem;">
+            {d.credits.map((c) => <li><span class="muted">{c.role}</span><br />{c.name}</li>)}
+          </ul>
+        </>
+      )}
+    </div>
+    <div><Content /></div>
+  </div>
+
+  {rest.length > 0 && (
+    <div class="gallery">
+      {rest.map((src) => <img src={src} alt={d.title} loading="lazy" />)}
+    </div>
+  )}
+</Base>
