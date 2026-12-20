@@ -1,13 +1,19 @@
 ---
-const { project } = Astro.props;
+const { project, index } = Astro.props;
 const d = project.data;
 const img = d.cover ?? d.gallery[0];
 const meta = [d.category, d.status === 'In progress' ? 'In progress' : null, d.location]
   .filter(Boolean)
   .join(' · ');
+const num = index ? String(index).padStart(2, '0') : '';
 ---
 <a class="card" href={`/projects/${project.id}`} data-category={d.category ?? ''} data-status={d.status}>
-  {img ? <img class="cover" src={img} alt={d.title} loading="lazy" /> : <div class="ph">Photo coming soon</div>}
-  <h3>{d.title}</h3>
-  <div class="meta">{meta}</div>
+  <div class="card-img">
+    {img ? <img class="cover" src={img} alt={d.title} loading="lazy" /> : <div class="ph">Photo coming soon</div>}
+  </div>
+  <div class="card-text">
+    {num && <span class="num">{num}</span>}
+    <h3>{d.title}</h3>
+    <div class="meta">{meta}</div>
+  </div>
 </a>

@@ -1,6 +1,7 @@
 ---
 import site from '../data/site.json';
 import '../styles/global.css';
+import '../styles/themes.css';
 
 interface Props {
   title?: string;
@@ -9,6 +10,8 @@ interface Props {
 const { title, description = site.tagline } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const path = Astro.url.pathname;
+// Design direction: a (Gallery), b (Night), c (Index). Set PUBLIC_THEME at build time.
+const theme = import.meta.env.PUBLIC_THEME ?? 'a';
 const nav = [
   { href: '/projects', label: 'Projects' },
   { href: '/about', label: 'About' },
@@ -16,17 +19,20 @@ const nav = [
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/la-square.png" type="image/png" />
   </head>
   <body>
     <header class="site-header">
-      <a href="/" class="wordmark">{site.name}</a>
+      <a href="/" class="brand" aria-label={site.name}>
+        <img src="/brand/la-mark.png" alt="LA" width="78" height="194" />
+        <span class="wordmark">{site.name}</span>
+      </a>
       <nav>
         {nav.map((item) => (
           <a href={item.href} class={path.startsWith(item.href) ? 'active' : ''}>{item.label}</a>

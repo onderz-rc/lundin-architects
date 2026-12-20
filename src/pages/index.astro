@@ -13,21 +13,22 @@ const selected = all
 const heroImg = featured.data.cover ?? featured.data.gallery[0];
 ---
 <Base>
-  <section style="padding: 3rem 0 4rem;">
-    <h1 style="max-width: 18ch;">{site.tagline}</h1>
-    <p class="muted">{site.principal} · Minneapolis, MN</p>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{site.tagline}</h1>
+      <p class="muted">{site.principal} · Minneapolis, MN</p>
+    </div>
+    <a class="hero-img" href={`/projects/${featured.id}`}>
+      {heroImg ? <img src={heroImg} alt={featured.data.title} /> : <div class="ph wide">Photo coming soon</div>}
+      <span class="hero-caption">{featured.data.title} <span class="muted">· {featured.data.category}</span></span>
+    </a>
   </section>
-
-  <a href={`/projects/${featured.id}`}>
-    {heroImg ? <img class="cover" style="aspect-ratio:16/9" src={heroImg} alt={featured.data.title} /> : <div class="ph wide">Photo coming soon</div>}
-    <p style="margin-top:1rem;">{featured.data.title} <span class="muted">· {featured.data.category}</span></p>
-  </a>
 
   <section class="section">
     <div class="eyebrow">Selected residential work</div>
     <div class="grid">
-      {selected.map((p) => <ProjectCard project={p} />)}
+      {selected.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
     </div>
-    <p style="margin-top:2.5rem;"><a href="/projects">All projects →</a></p>
+    <p class="more"><a href="/projects">All projects <span class="arrow">→</span></a></p>
   </section>
 </Base>

@@ -12,7 +12,7 @@ const filters = ['All', 'Residential', 'Commercial', 'Collaboration', 'In progre
     {filters.map((f, i) => <button class={i === 0 ? 'on' : ''} data-filter={f}>{f}</button>)}
   </div>
   <div class="grid" id="project-grid">
-    {all.map((p) => <ProjectCard project={p} />)}
+    {all.map((p, i) => <ProjectCard project={p} index={i + 1} />)}
   </div>
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
