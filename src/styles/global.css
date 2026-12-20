@@ -92,29 +92,50 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 6rem; }
 .project-head .back { display: inline-block; margin-bottom: 1.5rem; }
 .project-head h1 { margin-bottom: 0.35em; }
 .photo { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.photo img { width: 100%; object-fit: cover; }
-.hero-photo img { aspect-ratio: 16 / 9; }
 
-/* "More photos" cues */
-html { scroll-behavior: smooth; }
-.hero-wrap { position: relative; }
-.photo-count {
-  position: absolute; right: 1rem; bottom: 1rem;
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.95); color: var(--fg);
-  padding: 0.6rem 0.95rem; font-size: 0.82rem; border-radius: 99px;
-  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.15); transition: color 0.2s;
+/* Photo slider: one photo at a time, Apple-style chevrons over the photo, dots below */
+.slider { position: relative; }
+.slider-stage { position: relative; background: #f4f4f4; }
+.track {
+  display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; outline: none;
 }
-.photo-count:hover { color: var(--green); }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.gallery-label { scroll-margin-top: 1.5rem; padding-top: 1rem; }
-/* Desktop: keep the button on the first screen even when the hero runs below the fold */
-@media (min-width: 701px) {
-  .photo-count { bottom: auto; top: 1.25rem; right: 1.25rem; }
-  .hero-photo img { max-height: 78vh; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide img { width: 100%; aspect-ratio: 16 / 9; max-height: 78vh; object-fit: contain; }
+
+.chev {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  color: #1d1d1f; transition: opacity 0.25s, background 0.2s;
 }
+.chev svg { width: 11px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.chev.prev svg { margin-right: 2px; }
+.chev.next svg { margin-left: 2px; }
+.chev:hover { background: rgba(255, 255, 255, 0.92); }
+.chev:disabled { opacity: 0; pointer-events: none; }
+.chev.prev { left: 1rem; }
+.chev.next { right: 1rem; }
+
+.dots { margin: 1rem auto 0; overflow: hidden; }
+.dots-track { display: flex; transition: transform 0.3s ease; }
+.dot {
+  flex: 0 0 6px; height: 6px; margin: 0 4px; border-radius: 50%;
+  background: #c7c7c7; transition: transform 0.3s ease, background 0.2s;
+}
+.dot.on { background: var(--fg); }
+
 @media (max-width: 700px) {
-  .photo-count { right: 0.6rem; bottom: 0.6rem; padding: 0.5rem 0.8rem; font-size: 0.78rem; }
+  .slider { margin: 0 calc(var(--pad) * -1); }
+  .slide img { aspect-ratio: 4 / 3; }
+  .chev { width: 36px; height: 36px; }
+  .chev svg { width: 9px; height: 16px; }
+  .chev.prev { left: 0.6rem; }
+  .chev.next { right: 0.6rem; }
 }
 .project-body { display: grid; gap: 3rem; padding: 4.5rem 0; }
 @media (min-width: 900px) { .project-body { grid-template-columns: 1fr 2fr; gap: 6rem; } }
@@ -123,12 +144,6 @@ html { scroll-behavior: smooth; }
 .prose p { font-size: 1.08rem; }
 .prose p:first-child { font-size: 1.2rem; line-height: 1.5; }
 @media (min-width: 900px) { .project-body aside { position: sticky; top: 2rem; align-self: start; } }
-
-/* Gallery: one full-width image, then pairs, repeating */
-.gallery { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
-.gallery .photo img { aspect-ratio: 3 / 2; }
-.gallery .photo:nth-child(3n + 1) { grid-column: 1 / -1; }
-.gallery .photo:nth-child(3n + 1) img { aspect-ratio: 16 / 9; }
 
 .next-project {
   display: grid; gap: 2rem; align-items: end; margin-top: 6rem; padding-top: 3rem;
@@ -164,6 +179,5 @@ html { scroll-behavior: smooth; }
 
 @media (max-width: 700px) {
   .site-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-  .gallery { grid-template-columns: 1fr; }
   .lightbox { padding: 3rem 0.5rem; }
 }
