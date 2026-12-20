@@ -36,6 +36,13 @@ content:
       - { name: order, label: Position in list (lower shows first), type: number, default: 100 }
       - { name: cover, label: Main photo, type: image }
       - { name: gallery, label: More photos, type: image, list: true }
+      - name: details
+        label: Other details (size, cost…)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
       - name: credits
         label: Credits
         type: object
@@ -58,7 +65,11 @@ content:
       - { name: email, label: Email, type: string }
       - { name: address, label: Address, type: string }
       - { name: principal, label: Principal, type: string }
+      - { name: portrait, label: Portrait photo, type: image }
       - { name: aboutIntro, label: About intro, type: text }
+      - { name: aboutRecognition, label: About recognition line, type: text }
+      - { name: practice, label: Practice paragraph, type: text }
+      - { name: closing, label: Closing line, type: text }
       - name: approach
         label: Approach
         type: object
@@ -76,3 +87,5 @@ content:
           - { name: years, type: string }
           - { name: role, type: string }
       - { name: honors, label: Honors, type: string, list: true }
+      - { name: publications, label: Published in, type: text }
+      - { name: community, label: Community, type: string, list: true }

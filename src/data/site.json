@@ -1,47 +1,69 @@
 {
   "name": "Lundin Architects",
   "legalName": "Lundin Architects LLC",
-  "tagline": "Architecture shaped around how you live and work.",
+  "tagline": "Every project is a story.",
   "phone": "(612) 616-7015",
   "email": "info@lundinarchitects.com",
   "address": "1940 E River Terrace, Minneapolis, MN 55414",
   "principal": "Rick Lundin, AIA",
-  "aboutIntro": "PLACEHOLDER: Rick Lundin is an award-winning architect with more than 30 years of experience, 24 of them leading his own practice. His clients' homes and workplaces have been featured in Home Magazine, Midwest Home, Trends and Architecture Minnesota. (Replace with the original About copy.)",
+  "portrait": "/images/about/rick-lundin.jpg",
+  "aboutIntro": "Lundin Architects is Rick Lundin, an award-winning architect with over 30 years of experience, twenty-four of which have been owning and directing his own professional practice. His clients' stories have been featured in publications such as Home Magazine, Midwest Home, Trends, and Architecture Minnesota.",
+  "aboutRecognition": "Professionally, Rick has been recognized by the Minneapolis St. Paul Business Journal as one of their 40 Under 40 and by AIA Minnesota as a Young Architect award winner.",
   "approach": [
     {
+      "title": "Philosophy",
+      "text": "Lundin Architects is built upon recognizing the breadth and depth of our clients' knowledge, understanding their ideas, and discovering their unique opportunities. Throughout, we work with construction professionals to compare the value of the vision with the realities of cost. In this way, we consistently get the most for our clients' budget while realizing their vision."
+    },
+    {
       "title": "Every project is a story",
-      "text": "PLACEHOLDER: Each project starts with how the client lives and works, and what they value, from a single room to a whole building."
+      "text": "A story about how we live, work, what we value and who we are. We have a passion for helping clients weave their story into the fabric of their space, creating environments that reflect their passions, workstyles and lifestyles, whether it is a single room or a completely new structure."
     },
     {
-      "title": "Listening first",
-      "text": "PLACEHOLDER: We ask about dreams, needs and limits, and what is and isn't working today."
-    },
-    {
-      "title": "Vision balanced with cost",
-      "text": "PLACEHOLDER: We work alongside builders and a network of creative professionals to weigh ambition against budget."
+      "title": "It starts with listening",
+      "text": "Every good story starts with listening. We would like to know your dreams, needs and even the limitations. What inspires you? What does not work for you? Remember, there are no wrong answers, only opportunities for solutions."
     }
   ],
+  "practice": "We are 30 years of experience helping families and businesses like yours transform their environments into tools for productivity, inspiration and culture. An innovative practice model that can scale to the project through a network of experienced creative professionals, committed to helping achieve the maximum return on your building budget.",
+  "closing": "If you, or someone you know, are considering adding a new chapter to your story, we would be honored to be a part of its composition.",
   "principles": [
-    "We know when to solo and when to support.",
-    "We believe in round tables.",
-    "Money is real.",
-    "It's your project."
+    "We know when to solo and when to support",
+    "We think it's fun to create",
+    "We believe in round tables",
+    "Money is real",
+    "Fashion is what looks good on you",
+    "It's your project"
   ],
   "credentials": [
-    "Registered architect, Minnesota and Wisconsin",
-    "AIA member since 1996",
-    "B. Arch., University of Minnesota"
+    "Member, American Institute of Architects (1996)",
+    "Registered Architect in Minnesota and Wisconsin",
+    "B. Arch. with Distinction, Honors Thesis Award, University of Minnesota College of Architecture and Landscape Architecture (CALA)"
   ],
   "experience": [
     { "years": "2009–present", "role": "Founding Principal, Lundin Architects" },
-    { "years": "2008–2009", "role": "Meyer, Scherer & Rockcastle" },
-    { "years": "1995–2008", "role": "3 Studios, Inc. (formerly CONstruct Architects)" },
-    { "years": "1990–1995", "role": "Intern, Meyer, Scherer & Rockcastle" },
-    { "years": "1988–1990", "role": "RSP Architects" }
+    { "years": "2008–2009", "role": "Architect, Meyer, Scherer & Rockcastle Architects" },
+    { "years": "1995–2008", "role": "Founding Principal and CEO, 3 Studios, Inc. (formerly CONstruct Architects)" },
+    { "years": "1990–1995", "role": "Intern Architect, Meyer, Scherer & Rockcastle Architects" },
+    { "years": "1988–1990", "role": "Student Architect, RSP Architects" }
   ],
   "honors": [
-    "Minneapolis St. Paul Business Journal 40 Under 40, 2005",
-    "AIA Minnesota / MSAIA awards, 1999–2004",
-    "Metal Architecture design award, 2000"
+    "Minneapolis Saint Paul Business Journal 40 Under 40, 2005",
+    "MSAIA Residential Architects Vision and Excellence Award (RAVE), Lake of the Isles Residence, 2004",
+    "MSAIA Honor Award, 21320 Residence, 2001",
+    "Metal Architecture Design Awards Honorable Mention, Bank Vista Financial Center, 2000",
+    "MSAIA Young Architects Citation, 1999",
+    "MSAIA Honor Award, Schall Residence, 1993 (with Tom Meyer and Meyer, Scherer & Rockcastle Architects)",
+    "Public Art Affairs Project, Asphalt Paint Brass, Forecast, Minnesota, 1993 (with Todd Rhodes and Ali Heshmati)",
+    "First Runner Up, Evanston Public Library Competition, 1991 (with Harrison Fraker, FAIA)",
+    "Walker Art Center Art Lab, Russian Constructivist Show design team",
+    "Guest Critic, University of Minnesota College of Architecture and Landscape Architecture"
+  ],
+  "publications": "Architecture Minnesota, Minnesota Business, the Star Tribune, Minneapolis Saint Paul Business Journal, Home Magazine, Metal Architecture, Midwest Home and Garden, Minneapolis Saint Paul Magazine, Kitchen Trends, Bathroom Trends, Home and Architectural Trends, Custom Home Magazine, Stone World, Custom Kitchen and Bath Planner",
+  "community": [
+    "Rotary Club 9 of Minneapolis: President 2013–2014, Club Secretary, Board of Directors",
+    "Eagle Scout, Boy Scouts of America",
+    "Saint Marks School, School Advisory Board",
+    "Professional Referral Organization, former President",
+    "Bethlehem Lutheran Church, Usher",
+    "Kappa Sigma Fraternity, Beta Mu Chapter, University of Minnesota, Vice President"
   ]
 }

@@ -17,6 +17,7 @@ const facts = [
   ['Status', d.status],
   ['Location', d.location],
   ['Year', d.year],
+  ...d.details.map((x) => [x.label, x.value]),
 ].filter(([, v]) => v);
 ---
 <Base title={d.title}>

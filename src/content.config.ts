@@ -15,6 +15,9 @@ const projects = defineCollection({
     order: z.number().default(100),
     cover: z.string().optional(),
     gallery: z.array(z.string()).default([]),
+    details: z
+      .array(z.object({ label: z.string(), value: z.string() }))
+      .default([]),
     credits: z
       .array(z.object({ role: z.string(), name: z.string() }))
       .default([]),
