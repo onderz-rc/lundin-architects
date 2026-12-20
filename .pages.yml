@@ -70,6 +70,9 @@ content:
       - { name: aboutRecognition, label: About recognition line, type: text }
       - { name: practice, label: Practice paragraph, type: text }
       - { name: closing, label: Closing line, type: text }
+      - { name: contactHeadline, label: Contact page headline, type: string }
+      - { name: contactText, label: Contact page paragraph, type: text }
+      - { name: contactPhotos, label: "Contact page photos (fade from one to the next)", type: image, list: true }
       - name: approach
         label: Approach
         type: object

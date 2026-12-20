@@ -25,6 +25,16 @@
   ],
   "practice": "We are 30 years of experience helping families and businesses like yours transform their environments into tools for productivity, inspiration and culture. An innovative practice model that can scale to the project through a network of experienced creative professionals, committed to helping achieve the maximum return on your building budget.",
   "closing": "If you, or someone you know, are considering adding a new chapter to your story, we would be honored to be a part of its composition.",
+  "contactHeadline": "Every good story starts with listening.",
+  "contactText": "We would like to know your dreams, needs and even the limitations. What inspires you? What does not work for you? Remember, there are no wrong answers, only opportunities for solutions.",
+  "contactPhotos": [
+    "/images/projects/prairie-residence/01.jpg",
+    "/images/projects/red-cedar-lake-home/01.jpg",
+    "/images/projects/nordic-balsam-lake-cabin-new/01.jpg",
+    "/images/projects/velero-azul/01.jpg",
+    "/images/projects/ridgeview-midcentury/01.jpg",
+    "/images/projects/modern-residence/01.jpg"
+  ],
   "principles": [
     "We know when to solo and when to support",
     "We think it's fun to create",
@@ -39,11 +49,26 @@
     "B. Arch. with Distinction, Honors Thesis Award, University of Minnesota College of Architecture and Landscape Architecture (CALA)"
   ],
   "experience": [
-    { "years": "2009–present", "role": "Founding Principal, Lundin Architects" },
-    { "years": "2008–2009", "role": "Architect, Meyer, Scherer & Rockcastle Architects" },
-    { "years": "1995–2008", "role": "Founding Principal and CEO, 3 Studios, Inc. (formerly CONstruct Architects)" },
-    { "years": "1990–1995", "role": "Intern Architect, Meyer, Scherer & Rockcastle Architects" },
-    { "years": "1988–1990", "role": "Student Architect, RSP Architects" }
+    {
+      "years": "2009–present",
+      "role": "Founding Principal, Lundin Architects"
+    },
+    {
+      "years": "2008–2009",
+      "role": "Architect, Meyer, Scherer & Rockcastle Architects"
+    },
+    {
+      "years": "1995–2008",
+      "role": "Founding Principal and CEO, 3 Studios, Inc. (formerly CONstruct Architects)"
+    },
+    {
+      "years": "1990–1995",
+      "role": "Intern Architect, Meyer, Scherer & Rockcastle Architects"
+    },
+    {
+      "years": "1988–1990",
+      "role": "Student Architect, RSP Architects"
+    }
   ],
   "honors": [
     "Minneapolis Saint Paul Business Journal 40 Under 40, 2005",

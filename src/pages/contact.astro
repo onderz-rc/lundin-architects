@@ -1,20 +1,94 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+const tel = site.phone.replace(/[^0-9]/g, '');
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
+const photos = (site.contactPhotos ?? []).filter(Boolean);
+const photoName = (src: string) =>
+  (src.split('/projects/')[1]?.split('/')[0] ?? 'Lundin Architects project')
+    .replace(/-new$/, '')
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
 ---
 <Base title="Contact">
-  <h1>Let's talk about your project.</h1>
-  <div class="two-col section" style="margin-top:3rem;">
-    <ul class="list">
-      <li><span class="muted">Phone</span><br /><a href={`tel:${site.phone.replace(/[^0-9]/g, '')}`}>{site.phone}</a></li>
-      <li><span class="muted">Email</span><br /><a href={`mailto:${site.email}`}>{site.email}</a></li>
-      <li><span class="muted">Studio</span><br />{site.address}</li>
-    </ul>
-    <iframe
-      title="Map"
-      src={`https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`}
-      style="width:100%; aspect-ratio:4/3; border:0; filter:grayscale(1);"
-      loading="lazy"
-    ></iframe>
-  </div>
+  <section class="contact">
+    <div class="contact-text">
+      <div class="eyebrow">Contact</div>
+      <h1>{site.contactHeadline}</h1>
+      <p class="muted">{site.contactText}</p>
+      <ul class="list contact-list">
+        <li><span class="muted">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><span class="muted">Phone</span><a href={`tel:${tel}`}>{site.phone}</a></li>
+        <li>
+          <span class="muted">Studio</span>
+          <span>{site.address}<br /><a class="directions" href={maps} target="_blank" rel="noopener">Get directions <span class="arrow">→</span></a></span>
+        </li>
+      </ul>
+      <a class="contact-btn" href={`mailto:${site.email}?subject=${encodeURIComponent('New project inquiry')}`}>Start a conversation <span class="arrow">→</span></a>
+    </div>
+
+    {photos.length > 0 && (
+      <div class="fader" aria-label="Lundin Architects projects">
+        {photos.map((src, i) => (
+          <img
+            class={i === 0 ? 'on' : ''}
+            src={src}
+            alt={photoName(src)}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        ))}
+      </div>
+    )}
+  </section>
+
+  <script>
+    // Slow crossfade: each photo holds ~7 seconds, then fades into the next.
+    const imgs = [...document.querySelectorAll<HTMLImageElement>('.fader img')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (imgs.length > 1 && !still) {
+      imgs.forEach((img) => { img.loading = 'eager'; }); // load the rest in the background
+      let i = 0;
+      let timer: number | undefined;
+      const step = () => {
+        const next = (i + 1) % imgs.length;
+        if (!imgs[next].complete) { timer = window.setTimeout(step, 1000); return; } // wait until it's loaded
+        imgs[i].classList.remove('on');
+        imgs[next].classList.add('on');
+        i = next;
+        timer = window.setTimeout(step, 7000);
+      };
+      const start = () => { clearTimeout(timer); timer = window.setTimeout(step, 7000); };
+      document.addEventListener('visibilitychange', () => (document.hidden ? clearTimeout(timer) : start()));
+      start();
+    }
+  </script>
 </Base>
+
+<style>
+  .contact { display: grid; gap: 3rem; padding: 3rem 0 2rem; align-items: start; }
+  @media (min-width: 960px) { .contact { grid-template-columns: 5fr 6fr; gap: 5rem; } }
+  .contact h1 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 14ch; }
+  .contact-list { margin: 2.5rem 0; }
+  .contact-list li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
+  .contact-list a:hover { color: var(--muted); }
+  .directions { display: inline-block; margin-top: 0.35rem; font-size: 0.9rem; }
+  .contact-btn { display: inline-block; background: var(--fg); color: var(--bg); padding: 0.95rem 1.6rem; font-size: 0.95rem; }
+  .contact-btn:hover { background: #2a2a2a; }
+
+  .fader { position: relative; aspect-ratio: 4 / 5; max-height: calc(100vh - 190px); min-height: 420px; width: 100%; overflow: hidden; background: var(--placeholder); }
+  .fader img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 1.8s ease-in-out;
+  }
+  .fader img.on { opacity: 1; }
+
+  @media (max-width: 959px) {
+    .fader { aspect-ratio: 4 / 3; max-height: none; min-height: 0; order: -1; }
+  }
+  @media (max-width: 700px) {
+    .fader { margin: 0 calc(var(--pad) * -1); }
+    .contact { padding-top: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fader img { transition: none; } }
+</style>
