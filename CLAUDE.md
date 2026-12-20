@@ -18,5 +18,6 @@ Static site for Lundin Architects LLC (lundinarchitects.com), built with Astro.
 - The site owner (Rick) edits content through Pages CMS. Keep the content model simple and don't add required fields without updating `.pages.yml`.
 - Residential work leads; commercial work stays available but less prominent.
 - Projects with no photos must still render (placeholders are built in).
+- Project slider on phones: landscape photos crop to fill a 4:3 frame; portrait photos (detected at build time) are never cropped.
 - Old WordPress URLs (`/project/<slug>/`, `/about-us/`, `/contact-us/`) redirect via `astro.config.mjs`. Keep them.
 - Run `npm run build` before committing to confirm it builds.
