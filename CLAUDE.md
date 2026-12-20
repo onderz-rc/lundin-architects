@@ -9,6 +9,11 @@ Static site for Lundin Architects LLC (lundinarchitects.com), built with Astro.
 - `.pages.yml` — Pages CMS config. Field names must stay in sync with `src/content.config.ts`.
 - `src/styles/global.css` — all styling.
 
+## Design ("Gallery" direction, chosen Dec 2026)
+- White background, black type, photos carry the page. Font: Space Grotesk.
+- Keep the original green LA logo (`public/brand/la-mark.png`) unchanged.
+- Logo green `#99CC00` is an accent only (logo, active nav underline, arrows, lightbox hover). Under 10% of any page; never backgrounds or large areas.
+
 ## Rules
 - The site owner (Rick) edits content through Pages CMS. Keep the content model simple and don't add required fields without updating `.pages.yml`.
 - Residential work leads; commercial work stays available but less prominent.

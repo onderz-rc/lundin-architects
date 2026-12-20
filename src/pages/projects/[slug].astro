@@ -3,15 +3,19 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((p, i) => ({
+    params: { slug: p.id },
+    props: { project: p, next: projects[(i + 1) % projects.length] },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
-const hero = d.cover ?? d.gallery[0];
-const rest = d.cover ? d.gallery : d.gallery.slice(1);
+const photos = [d.cover, ...d.gallery].filter(Boolean) as string[];
+const hero = photos[0];
+const rest = photos.slice(1);
 const facts = [
   ['Type', d.category],
   ['Status', d.status],
@@ -19,33 +23,89 @@ const facts = [
   ['Year', d.year],
   ...d.details.map((x) => [x.label, x.value]),
 ].filter(([, v]) => v);
+const hasBody = (project.body ?? '').trim().length > 0;
+const nextImg = next.data.cover ?? next.data.gallery[0];
 ---
 <Base title={d.title}>
-  <p class="eyebrow"><a href="/projects">← Projects</a></p>
-  <h1>{d.title}</h1>
+  <header class="project-head">
+    <a class="eyebrow back" href="/projects"><span class="arrow">←</span> Projects</a>
+    <h1>{d.title}</h1>
+    <p class="muted">{[d.category, d.status === 'In progress' ? 'In progress' : null, d.location].filter(Boolean).join(' · ')}</p>
+  </header>
 
-  {hero ? <img class="cover" style="aspect-ratio:16/9; margin-top:2rem;" src={hero} alt={d.title} /> : <div class="ph wide" style="margin-top:2rem;">Photo coming soon</div>}
+  {hero
+    ? <button class="photo hero-photo" data-index="0"><img src={hero} alt={d.title} /></button>
+    : <div class="ph wide">Photo coming soon</div>}
 
-  <div class="two-col section" style="margin-top:3rem;">
-    <div>
+  <div class="project-body">
+    <aside>
       <ul class="list">
         {facts.map(([k, v]) => <li><span class="muted">{k}</span><br />{v}</li>)}
       </ul>
       {d.credits.length > 0 && (
         <>
-          <div class="eyebrow" style="margin-top:2rem;">Credits</div>
-          <ul class="list" style="font-size:0.9rem;">
+          <div class="eyebrow" style="margin-top:2.5rem;">Project team</div>
+          <ul class="list credits">
             {d.credits.map((c) => <li><span class="muted">{c.role}</span><br />{c.name}</li>)}
           </ul>
         </>
       )}
+    </aside>
+    <div class="prose">
+      {hasBody ? <Content /> : <p class="muted">Project description coming soon.</p>}
     </div>
-    <div><Content /></div>
   </div>
 
   {rest.length > 0 && (
     <div class="gallery">
-      {rest.map((src) => <img src={src} alt={d.title} loading="lazy" />)}
+      {rest.map((src, i) => (
+        <button class="photo" data-index={i + 1}><img src={src} alt={`${d.title}, photo ${i + 2}`} loading="lazy" /></button>
+      ))}
     </div>
   )}
+
+  <a class="next-project" href={`/projects/${next.id}`}>
+    <div>
+      <div class="eyebrow">Next project</div>
+      <h2>{next.data.title} <span class="arrow">→</span></h2>
+    </div>
+    {nextImg && <img src={nextImg} alt="" loading="lazy" />}
+  </a>
+
+  {photos.length > 0 && (
+    <div class="lightbox" hidden>
+      <button class="lb-close" aria-label="Close">×</button>
+      <button class="lb-prev" aria-label="Previous">←</button>
+      <img alt="" />
+      <button class="lb-next" aria-label="Next">→</button>
+      <div class="lb-count"></div>
+    </div>
+  )}
+
+  <script define:vars={{ photos }}>
+    const lb = document.querySelector('.lightbox');
+    if (lb) {
+      const img = lb.querySelector('img');
+      const count = lb.querySelector('.lb-count');
+      let i = 0;
+      const show = (n) => {
+        i = (n + photos.length) % photos.length;
+        img.src = photos[i];
+        count.textContent = `${i + 1} / ${photos.length}`;
+      };
+      const open = (n) => { show(n); lb.hidden = false; document.body.style.overflow = 'hidden'; };
+      const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+      document.querySelectorAll('.photo').forEach((b) => b.addEventListener('click', () => open(+b.dataset.index)));
+      lb.querySelector('.lb-close').addEventListener('click', close);
+      lb.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
+      lb.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+      });
+    }
+  </script>
 </Base>
