@@ -43,14 +43,19 @@ const nextImg = next.data.cover ?? next.data.gallery[0];
     <p class="muted">{[d.category, d.status === 'In progress' ? 'In progress' : null, d.location].filter(Boolean).join(' · ')}</p>
   </header>
 
+  {/* Desktop: original layout, large main photo then the photo grid below the text */}
+  {photos.length > 0 && (
+    <button class="photo hero-photo desktop-only" data-index="0"><img src={photos[0]} alt={d.title} /></button>
+  )}
+
   {photos.length > 0 ? (
-    <section class="slider" aria-roledescription="carousel" aria-label={`${d.title} photos`}>
+    <section class="slider phone-only" aria-roledescription="carousel" aria-label={`${d.title} photos`}>
       <div class="slider-stage">
         <div class="track" tabindex="0">
           {photos.map((src, i) => (
             <figure class="slide" aria-roledescription="slide" aria-label={`${i + 1} of ${photos.length}`}>
               <button class="photo" data-index={i} aria-label="View full screen">
-                <img class={portrait[i] ? 'portrait' : undefined} src={src} alt={`${d.title}, photo ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                <img class={portrait[i] ? 'portrait' : undefined} src={src} alt={`${d.title}, photo ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
               </button>
             </figure>
           ))}
@@ -96,6 +101,14 @@ const nextImg = next.data.cover ?? next.data.gallery[0];
       {hasBody ? <Content /> : <p class="muted">Project description coming soon.</p>}
     </div>
   </div>
+
+  {photos.length > 1 && (
+    <div class="gallery desktop-only">
+      {photos.slice(1).map((src, i) => (
+        <button class="photo" data-index={i + 1}><img src={src} alt={`${d.title}, photo ${i + 2}`} loading="lazy" /></button>
+      ))}
+    </div>
+  )}
 
   <a class="next-project" href={`/projects/${next.id}`}>
     <div>

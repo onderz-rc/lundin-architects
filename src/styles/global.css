@@ -92,6 +92,18 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 6rem; }
 .project-head .back { display: inline-block; margin-bottom: 1.5rem; }
 .project-head h1 { margin-bottom: 0.35em; }
 .photo { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.photo img { width: 100%; object-fit: cover; }
+
+/* Desktop (original layout): large main photo, then a photo grid below the text */
+.hero-photo img { aspect-ratio: 16 / 9; }
+.gallery { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.gallery .photo img { aspect-ratio: 3 / 2; }
+.gallery .photo:nth-child(3n + 1) { grid-column: 1 / -1; }
+.gallery .photo:nth-child(3n + 1) img { aspect-ratio: 16 / 9; }
+
+/* Which layout shows where: slider on phones, original layout on desktop */
+@media (min-width: 701px) { .phone-only { display: none !important; } }
+@media (max-width: 700px) { .desktop-only { display: none !important; } }
 
 /* Photo slider: one photo at a time, Apple-style chevrons over the photo, dots below */
 .slider { position: relative; }
