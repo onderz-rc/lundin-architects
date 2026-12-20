@@ -33,7 +33,7 @@ content:
       - { name: location, label: Location, type: string }
       - { name: year, label: Year, type: string }
       - { name: featured, label: Feature on home page, type: boolean, default: false }
-      - { name: order, label: Position in list (lower shows first), type: number, default: 100 }
+      - { name: order, label: "Position in list (lower numbers show first; new projects default to the top)", type: number, default: 1 }
       - { name: cover, label: Main photo, type: image }
       - { name: gallery, label: More photos, type: image, list: true }
       - name: details

@@ -21,4 +21,5 @@ Static site for Lundin Architects LLC (lundinarchitects.com), built with Astro.
 - Project pages: desktop (>700px) uses the original layout — large main photo, text, then photo grid. Phones (≤700px) use the swipe slider with dots.
 - Project slider on phones: landscape photos crop to fill a 4:3 frame; portrait photos (detected at build time) are never cropped.
 - Old WordPress URLs (`/project/<slug>/`, `/about-us/`, `/contact-us/`) redirect via `astro.config.mjs`. Keep them.
+- Photos are optimized at build time (`scripts/optimize-images.mjs`): rotate, max 2000px, recompress. Never ask Rick to resize photos.
 - Run `npm run build` before committing to confirm it builds.
