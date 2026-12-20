@@ -132,10 +132,10 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 6rem; }
 @media (max-width: 700px) {
   .slider { margin: 0 calc(var(--pad) * -1); }
   .slide img { aspect-ratio: 4 / 3; }
-  .chev { width: 36px; height: 36px; }
-  .chev svg { width: 9px; height: 16px; }
-  .chev.prev { left: 0.6rem; }
-  .chev.next { right: 0.6rem; }
+  /* Phones: swipe or tap to open full screen, no arrow buttons */
+  .chev { display: none; }
+  /* Dots left-aligned with the page text (offset the first dot's 4px margin) */
+  .dots { margin: 0.9rem 0 0 calc(var(--pad) - 4px); }
 }
 .project-body { display: grid; gap: 3rem; padding: 4.5rem 0; }
 @media (min-width: 900px) { .project-body { grid-template-columns: 1fr 2fr; gap: 6rem; } }
