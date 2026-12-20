@@ -80,7 +80,9 @@ const photoName = (src: string) =>
      photo that fills the frame's height, centered. Square or taller originals then
      match the others instead of looking zoomed out. */
   .fader {
-    position: relative; aspect-ratio: 4 / 5; width: 100%;
+    position: relative; aspect-ratio: 4 / 5;
+    /* true 4:5, but never taller than the screen: narrow the frame on shorter windows */
+    width: min(100%, calc((100vh - 200px) * 0.8)); justify-self: end;
     overflow: hidden; background: var(--placeholder); container-type: size;
   }
   .fader img {
@@ -91,7 +93,7 @@ const photoName = (src: string) =>
   .fader img.on { opacity: 1; }
 
   @media (max-width: 959px) {
-    .fader { aspect-ratio: 4 / 3; order: -1; }
+    .fader { aspect-ratio: 4 / 3; width: auto; justify-self: stretch; order: -1; }
   }
   @media (max-width: 700px) {
     .fader { margin: 0 calc(var(--pad) * -1); }
