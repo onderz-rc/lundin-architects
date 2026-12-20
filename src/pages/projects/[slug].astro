@@ -46,12 +46,6 @@ const nextImg = next.data.cover ?? next.data.gallery[0];
       </div>
     )
     : <div class="ph wide">Photo coming soon</div>}
-  {rest.length > 0 && (
-    <a class="scroll-cue" href="#photos">
-      <span>{rest.length} more photos below</span>
-      <span class="cue-arrow" aria-hidden="true">↓</span>
-    </a>
-  )}
 
   <div class="project-body">
     <aside>

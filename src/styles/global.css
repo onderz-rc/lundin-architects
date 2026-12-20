@@ -106,14 +106,7 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.15); transition: color 0.2s;
 }
 .photo-count:hover { color: var(--green); }
-.scroll-cue {
-  display: flex; justify-content: center; align-items: center; gap: 0.6rem;
-  padding: 1.1rem 0 0; font-size: 0.85rem; color: var(--muted);
-}
-.scroll-cue:hover { color: var(--fg); }
-.cue-arrow { color: var(--green); font-size: 1.1rem; display: inline-block; animation: nudge 1.8s ease-in-out infinite; }
-@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-@media (prefers-reduced-motion: reduce) { .cue-arrow { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .gallery-label { scroll-margin-top: 1.5rem; padding-top: 1rem; }
 /* Desktop: keep the button on the first screen even when the hero runs below the fold */
 @media (min-width: 701px) {
