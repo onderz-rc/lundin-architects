@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lundinarchitects.com/sitemap-index.xml
