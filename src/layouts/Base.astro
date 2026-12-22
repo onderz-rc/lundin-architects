@@ -53,12 +53,31 @@ const nav = [
         <img src="/brand/la-mark.png" alt="LA" width="78" height="194" />
         <span class="wordmark">{site.name}</span>
       </a>
-      <nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav">
         {nav.map((item) => (
           <a href={item.href} class={path.startsWith(item.href) ? 'active' : ''}>{item.label}</a>
         ))}
       </nav>
     </header>
+    <script>
+      // Phone menu: the hamburger opens and closes the nav.
+      const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const header = document.querySelector('.site-header');
+      if (btn && header) {
+        const set = (open: boolean) => {
+          header.classList.toggle('menu-open', open);
+          btn.setAttribute('aria-expanded', String(open));
+          btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          document.body.style.overflow = open ? 'hidden' : '';
+        };
+        btn.addEventListener('click', () => set(!header.classList.contains('menu-open')));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+        window.matchMedia('(min-width: 701px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+      }
+    </script>
     <main>
       <slot />
     </main>

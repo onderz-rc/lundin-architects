@@ -195,7 +195,47 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 6rem; }
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); font-size: 0.85rem;
 }
 
+/* Hamburger button: phones only */
+.menu-toggle { display: none; }
+
 @media (max-width: 700px) {
-  .site-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .lightbox { padding: 3rem 0.5rem; }
+
+  /* Header: logo left, hamburger right, one row */
+  .site-header { align-items: center; padding-top: 1rem; padding-bottom: 1rem; position: relative; z-index: 40; background: var(--bg); }
+  .brand img { height: 44px; }
+  .menu-toggle {
+    display: grid; align-content: center; gap: 6px;
+    width: 44px; height: 44px; margin-right: -8px; padding: 0 8px;
+    background: none; border: 0; cursor: pointer;
+  }
+  .menu-toggle span { display: block; height: 2px; background: var(--fg); border-radius: 1px; transition: transform 0.25s, opacity 0.2s; }
+  .menu-open .menu-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* Menu: full-screen white panel under the header, large links */
+  .site-header nav {
+    position: fixed; inset: 76px 0 0 0; z-index: 39;
+    display: flex; flex-direction: column; gap: 0;
+    padding: 1rem var(--pad) 2rem; background: var(--bg);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
+  }
+  .menu-open nav { opacity: 1; visibility: visible; transform: none; transition: opacity 0.2s, transform 0.2s; }
+  .site-header nav a {
+    font-size: 2rem; letter-spacing: -0.02em; color: var(--fg);
+    padding: 0.9rem 0; border-bottom: 1px solid var(--line); line-height: 1.2;
+  }
+  .site-header nav a.active { border-bottom-color: var(--line); }
+  .site-header nav a.active::after { content: ' ●'; color: var(--green); font-size: 0.5em; vertical-align: middle; }
+
+  /* Tighter vertical rhythm */
+  .hero { padding: 1.25rem 0 2rem; }
+  .hero-img { margin-top: 1.75rem; }
+  .hero-caption { margin-top: 0.75rem; }
+  .section { padding: 2.25rem 0; }
+  .eyebrow { margin-bottom: 1.1rem; }
+  .grid { gap: 2rem 1.5rem; }
+  .more { margin-top: 2rem; }
 }
