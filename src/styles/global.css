@@ -54,6 +54,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 6rem; }
 /* Hero */
 .hero { padding: 3rem 0 4.5rem; }
 .hero-text h1 { max-width: 16ch; }
+/* Desktop: home headline on a single line */
+@media (min-width: 701px) { .hero-text h1 { max-width: none; white-space: nowrap; } }
 .hero-img { display: block; position: relative; margin-top: 2.5rem; }
 .hero-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .hero-caption { display: block; margin-top: 1rem; font-size: 0.9rem; }
